@@ -3,26 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 using Actuator.Core.Enums;
 
 namespace Actuator.Core.Models;
 
 /// <summary>
-/// Текущее состояние исполнительного устройства.
+/// Текущее состояние исполнительного устройства (двери).
 /// </summary>
 public class DeviceState
 {
-    /// <summary>Уникальный идентификатор устройства (первичный ключ).</summary>
+    /// <summary>Уникальный идентификатор устройства.</summary>
     public Guid Id { get; set; } = Guid.NewGuid();
 
-    /// <summary>Понятное имя устройства (например, "Главная дверь", "Свет в лабе").</summary>
+    /// <summary>Понятное имя устройства.</summary>
     public string Name { get; set; } = "MainDoor";
 
-    /// <summary>Тип устройства (Дверь, Свет, Вентиляция).</summary>
+    /// <summary>Тип исполнительного устройства.</summary>
     public DeviceType Type { get; set; } = DeviceType.Door;
 
-    /// <summary>Флаг активности (открыта/включено).</summary>
+    /// <summary>Флаг текущего состояния (открыто/включено).</summary>
     public bool IsActive { get; set; }
 
     /// <summary>Идентификатор пользователя, который последним изменил состояние.</summary>
