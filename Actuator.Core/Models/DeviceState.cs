@@ -24,6 +24,9 @@ public class DeviceState
     /// <summary>Флаг текущего состояния (открыто/включено).</summary>
     public bool IsActive { get; set; }
 
+    /// <summary>Флаг исправности двери (исправна/неисправна) </summary>
+    public bool IsBroken { get; set; }
+
     /// <summary>Идентификатор пользователя, который последним изменил состояние.</summary>
     public Guid? LastChangedBy { get; set; }
 
