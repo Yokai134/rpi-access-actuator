@@ -9,15 +9,57 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Регистрация зависимостей
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=actuator.db";
+var useRealGpio = builder.Configuration.GetValue<bool>("ActuatorSettings:UseRealGpio");
 builder.Services.AddSingleton<IDeviceStateRepository>(sp => new SqliteDeviceStateRepository(connectionString));
 builder.Services.AddSingleton<DoorStateMachine>();
-builder.Services.AddSingleton<IActuator, GpioRelayController>(); // Или RelayController (эмулятор)
 builder.Services.AddHostedService<DeviceMonitorService>();
-
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 builder.Services.AddCors(options => options.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()));
+
+if (useRealGpio)
+{
+    // Включаем реальный GPIO (только для Raspberry Pi)
+    builder.Services.AddSingleton<IActuator, GpioRelayController>();
+}
+else
+{
+    // Включаем эмулятор для разработки на ПК
+    builder.Services.AddSingleton<IActuator, RelayController>();
+}
 
 var app = builder.Build();
 app.UseCors("AllowAll");
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+/// <summary>
+/// Middleware для проверки наличия токена авторизации.
+/// </summary>
+app.Use(async (context, next) =>
+{
+    // Пропускаем Swagger и GET-запросы (для удобства отладки)
+    if (context.Request.Path.StartsWithSegments("/swagger") ||
+        context.Request.Method == "GET")
+    {
+        await next();
+        return;
+    }
+
+    // Проверяем наличие заголовка Authorization
+    if (!context.Request.Headers.ContainsKey("Authorization"))
+    {
+        context.Response.StatusCode = 401;
+        await context.Response.WriteAsJsonAsync(new { error = "Требуется авторизация" });
+        return;
+    }
+
+    await next();
+});
 
 /// <summary>
 /// Открыть дверь по команде (вызывается с дашборда).
