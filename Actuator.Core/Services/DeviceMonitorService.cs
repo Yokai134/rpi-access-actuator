@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using Actuator.Core.Abstractions;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-
-namespace Actuator.Controller.Services;
+using Actuator.Core.Abstractions;
+using Actuator.Core.Control;
+using Microsoft.Extensions.Hosting;
+namespace Actuator.Core.Services;
 
 /// <summary>
 /// Фоновая служба, которая периодически проверяет и логирует состояние двери.

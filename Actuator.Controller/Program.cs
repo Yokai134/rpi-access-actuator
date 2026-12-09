@@ -1,8 +1,7 @@
 ﻿using Actuator.Controller.DTO;
-using Actuator.Controller.Services;
+using Actuator.Core.Services;
 using Actuator.Core.Abstractions;
 using Actuator.Core.Control;
-using Actuator.Core.Services;
 using Actuator.Infrastructure.Actuators;
 using Actuator.Infrastructure.Persistence;
 using Actuator.Infrastructure.Sensors;
