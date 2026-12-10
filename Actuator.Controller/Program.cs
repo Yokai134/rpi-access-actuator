@@ -88,11 +88,20 @@ app.MapPost("/api/open", async (OpenDoorRequest req, DoorService doorService) =>
 });
 
 /// <summary>
-/// Получить текущее состояние двери.
+/// Получить текущий статус двери (для отображения на сайте).
 /// </summary>
 /// <param name="repo">Репозиторий состояния.</param>
-/// <returns>Объект состояния в JSON.</returns>
+/// <returns>Объект с полями IsOpen и IsBroken.</returns>
 app.MapGet("/api/state", async (IDeviceStateRepository repo) =>
-    Results.Ok(await repo.GetAsync()));
+{
+    var state = await repo.GetAsync();
+
+    // Возвращаем только то, что нужно фронтенду
+    return Results.Ok(new
+    {
+        IsOpen = state.IsActive,
+        IsBroken = state.IsBroken
+    });
+});
 
 app.Run();
